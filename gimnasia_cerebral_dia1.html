@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Gimnasia cerebral · Día 1</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#657089;--accent:#3157c8;--soft:#eaf0ff;--line:#e3e8f2;--good:#137547}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#172554,#3157c8);color:white;padding:30px 18px 26px}
+.wrap{width:min(920px,100% - 28px);margin:auto}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin:0 0 8px}
+header p{margin:0;color:#e2e9ff}
+main{padding:22px 0 50px}
+.intro,.exercise,.results{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:0 4px 18px #1a2c5010}
+h2{font-size:1.22rem;margin:0 0 8px}
+h3{font-size:1rem;margin:16px 0 6px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{background:var(--soft);color:#2445a3;border-radius:999px;padding:4px 11px;font-size:.85rem;font-weight:650}
+.muted{color:var(--muted)}
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.word{background:#f0f3fa;border:1px solid var(--line);border-radius:10px;text-align:center;padding:10px 4px;font-weight:750;letter-spacing:.04em}
+button{border:0;border-radius:11px;padding:11px 16px;background:var(--accent);color:white;font:inherit;font-weight:650;cursor:pointer}
+button.secondary{background:#edf1fa;color:#23345c}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+textarea,input{width:100%;border:1px solid #cbd3e2;border-radius:10px;padding:12px;font:inherit;color:var(--ink);background:white}
+textarea{min-height:88px;resize:vertical}
+label{display:block;font-weight:650;margin:13px 0 6px}
+.sequence{padding:13px;background:#f0f3fa;border-radius:11px;text-align:center;font-size:clamp(1.1rem,4vw,1.45rem);font-weight:750;letter-spacing:.06em;overflow-wrap:anywhere}
+.timer{font-size:1.1rem;font-weight:750;color:var(--accent);margin:8px 0}
+.progress{height:8px;background:#e5eaf4;border-radius:99px;overflow:hidden;margin-top:14px}
+.progress>div{height:100%;width:0;background:#3157c8;transition:width .2s}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:8px 0 25px}
+@media(min-width:700px){.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.exercise{padding:23px}.intro{padding:24px}}
+@media(max-width:420px){.wrap{width:min(100% - 20px,920px)}header{padding:24px 12px}.intro,.exercise,.results{padding:16px}.words{gap:6px}.word{font-size:.9rem;padding:9px 2px}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Gimnasia cerebral · Día 1</h1>
+  <p>Una sesión interactiva de entrenamiento cognitivo para hacer en casa.</p>
+  <div class="meta"><span class="pill">Nivel inicial</span><span class="pill">Aproximadamente 30 minutos</span><span class="pill">Apto para celular</span></div>
+</div></header>
+<main class="wrap">
+<section class="intro">
+  <h2>Antes de empezar</h2>
+  <p>Buscá un lugar tranquilo, papel y lápiz. Hacé los ejercicios sin calculadora ni ayuda externa. No es un examen médico: sirve como práctica y como referencia personal para observar tu progreso.</p>
+  <div class="progress"><div id="progressBar"></div></div>
+  <p class="muted" id="progressText">0 de 6 ejercicios completados</p>
+</section>
+
+<section class="exercise" id="ex1">
+<h2>1. Memoria verbal <span class="pill">5 min</span></h2>
+<p>Memorizá estas 12 palabras. Tenés 60 segundos. Después ocultalas y escribí todas las que recuerdes.</p>
+<div class="words" id="wordGrid">
+  <div class="word">RELOJ</div><div class="word">NARANJA</div><div class="word">PUENTE</div><div class="word">CABALLO</div><div class="word">LLAVE</div><div class="word">OCÉANO</div><div class="word">LIBRO</div><div class="word">VELA</div><div class="word">MONTAÑA</div><div class="word">ESPEJO</div><div class="word">TREN</div><div class="word">JARDÍN</div>
+</div>
+<div class="timer" id="memoryTimer">Preparado · 60 segundos</div>
+<div class="actions"><button id="startMemory">Comenzar el minuto</button><button class="secondary" id="hideWords" disabled>Ocultar palabras</button><button class="secondary" id="showWords" hidden>Mostrar palabras</button></div>
+<label for="memoryAnswer">Escribí las palabras que recordaste</label>
+<textarea id="memoryAnswer" placeholder="Separalas con comas..."></textarea>
+</section>
+
+<div class="two">
+<section class="exercise" id="ex2">
+<h2>2. Atención <span class="pill">4 min</span></h2>
+<p>Contá cuántas veces aparece la letra A inmediatamente antes de la letra M. Contá cada aparición de “AM”.</p>
+<div class="sequence">AM XAM BMA RAM AMA<br>CAM LAM AMA PAM XMA<br>MAB AMA RAM XAM BAM</div>
+<label for="attentionAnswer">¿Cuántas encontraste?</label><input id="attentionAnswer" inputmode="numeric" placeholder="Tu respuesta">
+</section>
+
+<section class="exercise" id="ex3">
+<h2>3. Razonamiento lógico <span class="pill">5 min</span></h2>
+<p>Encontrá el número siguiente y explicá la regla de cada secuencia.</p>
+<p><b>A.</b> 3 – 6 – 12 – 24 – 48 – ?</p>
+<p><b>B.</b> 1 – 4 – 9 – 16 – 25 – ?</p>
+<p><b>C.</b> 2 – 5 – 11 – 23 – 47 – ?</p>
+<label for="logicAnswer">Tus respuestas y explicaciones</label><textarea id="logicAnswer" placeholder="A: ...&#10;B: ...&#10;C: ..."></textarea>
+</section>
+
+<section class="exercise" id="ex4">
+<h2>4. Cálculo mental <span class="pill">5 min</span></h2>
+<p>Resolvé mentalmente, sin calculadora.</p>
+<ol><li>125 × 8 = ?</li><li>960 ÷ 12 = ?</li><li>15% de 240 = ?</li><li>1.250 − 375 + 185 = ?</li><li>Un producto cuesta $80.000 y aumenta 15%. ¿Nuevo precio?</li></ol>
+<label for="mathAnswer">Tus cinco resultados</label><textarea id="mathAnswer" placeholder="1: ...&#10;2: ...&#10;3: ...&#10;4: ...&#10;5: ..."></textarea>
+</section>
+
+<section class="exercise" id="ex5">
+<h2>5. Fluidez verbal <span class="pill">5 min</span></h2>
+<p><b>A.</b> Durante un minuto, escribí todas las palabras que puedas que comiencen con P. No uses nombres propios ni repitas.</p>
+<p><b>B.</b> Indicá tres significados o usos diferentes de la palabra “banco”.</p>
+<label for="verbalAnswer">Tus palabras y significados</label><textarea id="verbalAnswer" placeholder="A: ...&#10;B: ..."></textarea>
+</section>
+</div>
+
+<section class="exercise" id="ex6">
+<h2>6. Flexibilidad mental y creatividad <span class="pill">6 min</span></h2>
+<p>Imaginá que tenés una pequeña librería. Las ventas cayeron un 20%, los costos aumentaron un 10%, no podés subir los precios y tenés poco dinero para invertir.</p>
+<p><b>Desafío:</b> proponé cinco ideas diferentes para mejorar el negocio. No hay una única respuesta correcta.</p>
+<label for="creativeAnswer">Tus cinco propuestas</label>
+<textarea id="creativeAnswer" placeholder="1: ...&#10;2: ...&#10;3: ...&#10;4: ...&#10;5: ..."></textarea>
+</section>
+
+<section class="results">
+<h2>Tu hoja de respuestas</h2>
+<p class="muted">Cuando termines, generá un resumen para copiar y enviármelo en el chat. Así puedo corregir tus respuestas y sugerir el próximo nivel.</p>
+<div class="actions"><button id="finish">Finalizar y preparar mis respuestas</button><button class="secondary" id="reset">Reiniciar ejercicios</button></div>
+<label for="output">Resumen para compartir</label>
+<textarea id="output" readonly placeholder="Tus respuestas aparecerán aquí..."></textarea>
+<div class="actions"><button class="secondary" id="copy" disabled>Copiar respuestas</button></div>
+<p id="status" class="muted" role="status" aria-live="polite"></p>
+</section>
+<footer>Entrenamiento personal · Practicá a tu ritmo. La constancia importa más que la velocidad.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const sections = ['memoryAnswer','attentionAnswer','logicAnswer','mathAnswer','verbalAnswer','creativeAnswer'];
+let memoryInterval = null, seconds = 60;
+function updateProgress(){
+  const count = sections.filter(id => $(id).value.trim()).length;
+  $('progressBar').style.width = (count/6*100)+'%';
+  $('progressText').textContent = count+' de 6 ejercicios con respuestas';
+}
+sections.forEach(id => $(id).addEventListener('input', updateProgress));
+$('startMemory').addEventListener('click',()=>{
+  clearInterval(memoryInterval); seconds=60;
+  $('memoryTimer').textContent='Tiempo restante: 60 segundos';
+  $('startMemory').disabled=true; $('hideWords').disabled=false;
+  memoryInterval=setInterval(()=>{
+    seconds--; $('memoryTimer').textContent='Tiempo restante: '+seconds+' segundos';
+    if(seconds<=0){clearInterval(memoryInterval);$('memoryTimer').textContent='¡Tiempo terminado! Ocultá las palabras y recordalas.';$('hideWords').disabled=false;$('startMemory').disabled=false;}
+  },1000);
+});
+$('hideWords').addEventListener('click',()=>{
+  $('wordGrid').hidden=true;$('hideWords').hidden=true;$('showWords').hidden=false;
+  $('memoryTimer').textContent='Palabras ocultas · Escribí lo que recordás.';
+});
+$('showWords').addEventListener('click',()=>{
+  $('wordGrid').hidden=false;$('showWords').hidden=true;$('hideWords').hidden=false;
+});
+$('finish').addEventListener('click',()=>{
+  const labels=['1. Memoria','2. Atención','3. Lógica','4. Cálculo','5. Fluidez verbal','6. Creatividad'];
+  const output=sections.map((id,i)=>labels[i]+'\n'+($(id).value.trim()||'(Sin respuesta)')).join('\n\n');
+  $('output').value='Mis respuestas · Gimnasia cerebral Día 1\n\n'+output;
+  $('copy').disabled=false;
+  $('status').textContent='Resumen preparado. Copialo y pegalo en la conversación para recibir la corrección.';
+});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('output').value);$('status').textContent='¡Respuestas copiadas! Ahora pegá el texto en el chat.';}
+  catch(e){$('output').select();document.execCommand('copy');$('status').textContent='Seleccionamos el texto para que puedas copiarlo.';}
+});
+$('reset').addEventListener('click',()=>{
+  if(!confirm('¿Querés borrar tus respuestas y reiniciar el entrenamiento?')) return;
+  clearInterval(memoryInterval);seconds=60;
+  sections.forEach(id=>$(id).value='');
+  $('output').value='';$('copy').disabled=true;
+  $('wordGrid').hidden=false;$('showWords').hidden=true;$('hideWords').hidden=false;$('hideWords').disabled=true;
+  $('startMemory').disabled=false;$('memoryTimer').textContent='Preparado · 60 segundos';$('status').textContent='';
+  updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
