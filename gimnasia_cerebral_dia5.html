@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gimnasia cerebral - Día 5</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#20283a;--muted:#657089;--accent:#3157a4;--soft:#eaf0ff;--line:#dce2ee;--good:#197447;--bad:#a83232}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#233f7c,#4775c5);color:white;padding:28px 18px}
+.head{max-width:900px;margin:auto}
+h1{margin:0 0 6px;font-size:clamp(26px,5vw,38px)}
+header p{margin:0;color:#e8efff}
+main{max-width:900px;margin:22px auto;padding:0 14px 40px}
+.intro,.exercise,.result{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:19px;margin:0 0 16px;box-shadow:0 3px 12px rgba(30,50,90,.045)}
+h2{font-size:20px;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 8px}
+p{margin:7px 0}
+.meta{font-size:14px;color:var(--muted)}
+.instructions{background:var(--soft);border-radius:9px;padding:11px 13px;margin:12px 0}
+label{display:block;font-weight:600;margin:12px 0 5px}
+input[type=text],textarea,select{width:100%;padding:11px;border:1px solid #bcc7dc;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:78px;resize:vertical}
+button{border:0;border-radius:9px;padding:11px 16px;font-weight:700;font-size:15px;cursor:pointer}
+.primary{background:var(--accent);color:white}
+.secondary{background:#e9edf5;color:#263653}
+button:focus,input:focus,textarea:focus,select:focus{outline:3px solid #b9ccff;outline-offset:1px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.memory-words{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.memory-words span{background:#f0f3fa;border:1px solid var(--line);padding:7px 11px;border-radius:8px;font-weight:700}
+.feedback{margin-top:8px;font-size:14px;color:var(--muted)}
+.result{display:none}
+.score{font-size:30px;font-weight:800;color:var(--accent)}
+.result-item{padding:10px 0;border-top:1px solid var(--line)}
+.good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+[hidden]{display:none!important}
+@media(max-width:600px){header{padding:23px 16px}.intro,.exercise,.result{padding:15px}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="head">
+<h1>Gimnasia cerebral · Día 5</h1>
+<p>Una rutina breve para entrenar memoria, atención, lógica, cálculo y flexibilidad mental.</p>
+</div></header>
+<main>
+<section class="intro">
+<h2>Cómo realizar la rutina</h2>
+<p>Duración aproximada: <strong>15 a 20 minutos</strong>. Buscá un lugar tranquilo y tratá de resolver los ejercicios sin ayuda externa.</p>
+<p>Escribí tus respuestas en los campos. Se guardan automáticamente en este dispositivo. Al terminar, presioná <strong>Chequear resultados</strong> para ver tu puntuación y las explicaciones.</p>
+<p class="meta">Puntuación máxima: 30 puntos. No es un examen: lo importante es ejercitarte y observar tu progreso.</p>
+</section>
+
+<section class="exercise" id="ex1">
+<h2>1. Memoria · Recordar una lista</h2>
+<p class="meta">Valor: 6 puntos</p>
+<div class="instructions">
+<p>Observá estas ocho palabras durante 40 segundos. Intentá recordarlas en el mismo orden. Luego ocultalas y escribí las que recuerdes.</p>
+<div class="memory-words" id="memoryWords">
+<span>FARO</span><span>MONEDA</span><span>JARDÍN</span><span>CAMISA</span><span>PLANETA</span><span>VENTANA</span><span>LLAVE</span><span>CUADERNO</span>
+</div>
+<button class="secondary" type="button" id="hideMemory">Ocultar palabras</button>
+<button class="secondary" type="button" id="showMemory" hidden>Mostrar palabras</button>
+<p class="feedback" id="memoryTimer">Cuando estés listo, comenzá a memorizar.</p>
+</div>
+<label for="a1">Escribí las palabras que recordás, separadas por comas:</label>
+<textarea id="a1" placeholder="Escribí aquí las palabras que recordás..."></textarea>
+</section>
+
+<section class="exercise" id="ex2">
+<h2>2. Atención · Encontrar el elemento diferente</h2>
+<p class="meta">Valor: 4 puntos</p>
+<div class="instructions">
+<p>En cada fila hay un número que aparece una sola vez. Identificá ese número.</p>
+<p><strong>Fila A:</strong> 7 – 3 – 7 – 7 – 7 – 7 – 7</p>
+<p><strong>Fila B:</strong> 2 – 2 – 2 – 9 – 2 – 2 – 2</p>
+<p><strong>Fila C:</strong> 5 – 5 – 5 – 5 – 1 – 5 – 5</p>
+<p><strong>Fila D:</strong> 8 – 8 – 8 – 8 – 8 – 4 – 8</p>
+</div>
+<label for="a2">Tus respuestas en orden A, B, C y D:</label>
+<input id="a2" type="text" placeholder="Ejemplo: 1, 2, 3, 4">
+</section>
+
+<section class="exercise" id="ex3">
+<h2>3. Lógica · Secuencia numérica</h2>
+<p class="meta">Valor: 5 puntos</p>
+<div class="instructions">
+<p>Observá la secuencia y encontrá los dos números que siguen:</p>
+<p style="font-size:20px;font-weight:700;letter-spacing:2px">2 – 6 – 12 – 20 – 30 – ? – ?</p>
+<p class="meta">Pensá qué relación hay entre cada número y el siguiente.</p>
+</div>
+<label for="a3">Los dos números siguientes:</label>
+<input id="a3" type="text" placeholder="Escribí los dos números separados por una coma">
+</section>
+
+<section class="exercise" id="ex4">
+<h2>4. Cálculo mental · Descuentos</h2>
+<p class="meta">Valor: 5 puntos</p>
+<div class="instructions">
+<p>Un producto cuesta $24.000. Primero tiene un descuento del 25% y, sobre el precio rebajado, se aplica otro descuento del 10%.</p>
+<p><strong>¿Cuál es el precio final?</strong></p>
+<p class="meta">Hacé las cuentas mentalmente o en papel, pero no uses calculadora.</p>
+</div>
+<label for="a4">Precio final (solo el número):</label>
+<input id="a4" type="text" inputmode="numeric" placeholder="Escribí el importe final">
+</section>
+
+<section class="exercise" id="ex5">
+<h2>5. Fluidez verbal · Categorías</h2>
+<p class="meta">Valor: 5 puntos</p>
+<div class="instructions">
+<p>En dos minutos, escribí nombres de <strong>animales</strong> que comiencen con la letra <strong>C</strong>.</p>
+<p class="meta">No repitas palabras. Se aceptan nombres comunes en español.</p>
+</div>
+<label for="a5">Tu lista de animales:</label>
+<textarea id="a5" placeholder="Escribí aquí los animales separados por comas..."></textarea>
+</section>
+
+<section class="exercise" id="ex6">
+<h2>6. Flexibilidad mental · Cambiar de regla</h2>
+<p class="meta">Valor: 5 puntos</p>
+<div class="instructions">
+<p>Leé cada consigna con atención:</p>
+<ol>
+<li>Si un día empieza en lunes, ¿qué día será 17 días después?</li>
+<li>Ordená estas letras para formar una palabra: <strong>R – A – M – O</strong>.</li>
+<li>Si todos los tulipanes son flores y algunas flores son amarillas, ¿podemos asegurar que algunos tulipanes son amarillos? Respondé sí o no.</li>
+</ol>
+</div>
+<label for="a6">Respondé las tres consignas en orden:</label>
+<textarea id="a6" placeholder="1) Día de la semana&#10;2) Palabra&#10;3) Sí o no"></textarea>
+</section>
+
+<div class="actions">
+<button class="primary" id="checkBtn" type="button">Chequear resultados</button>
+<button class="secondary" id="resetBtn" type="button">Borrar mis respuestas</button>
+</div>
+
+<section class="result" id="result" aria-live="polite">
+<h2>Tu resultado del Día 5</h2>
+<div class="score" id="scoreText">0 / 30</div>
+<p id="percentText"></p>
+<p id="messageText"></p>
+<div id="details"></div>
+</section>
+<footer>Gimnasia cerebral · Día 5 · Tus respuestas se guardan en este navegador.</footer>
+</main>
+<script>
+(function(){
+const fields=['a1','a2','a3','a4','a5','a6'];
+const storageKey='gimnasia_cerebral_dia5_respuestas';
+const $=id=>document.getElementById(id);
+function save(){
+ const data={}; fields.forEach(id=>data[id]=$(id).value);
+ try{localStorage.setItem(storageKey,JSON.stringify(data));}catch(e){}
+}
+function load(){
+ try{
+  const data=JSON.parse(localStorage.getItem(storageKey)||'{}');
+  fields.forEach(id=>{if(typeof data[id]==='string')$(id).value=data[id];});
+ }catch(e){}
+}
+fields.forEach(id=>$(id).addEventListener('input',save));
+const words=$('memoryWords');
+$('hideMemory').addEventListener('click',()=>{
+ words.hidden=true;$('hideMemory').hidden=true;$('showMemory').hidden=false;
+ $('memoryTimer').textContent='Palabras ocultas. Escribí las que recuerdes.';
+});
+$('showMemory').addEventListener('click',()=>{
+ words.hidden=false;$('hideMemory').hidden=false;$('showMemory').hidden=true;
+ $('memoryTimer').textContent='Podés volver a observar la lista, pero intentá responder de memoria.';
+});
+let timer=null;
+$('hideMemory').addEventListener('focus',()=>{});
+function normalize(s){return s.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();}
+function tokens(s){return s.split(/[,;\n]+/).map(x=>normalize(x)).filter(Boolean);}
+function evaluate(){
+ let total=0,html='';
+ // Exercise 1: award one point for each distinct target word recalled, regardless of order.
+ const target=['faro','moneda','jardin','camisa','planeta','ventana','llave','cuaderno'];
+ const given=tokens($('a1').value);
+ const recalled=[...new Set(given)].filter(w=>target.includes(w));
+ const p1=Math.min(6,recalled.length);
+ total+=p1;
+ html+=item('1. Memoria',p1,6,`Recordaste ${recalled.length} de las 8 palabras objetivo. La lista era: FARO, MONEDA, JARDÍN, CAMISA, PLANETA, VENTANA, LLAVE y CUADERNO.`);
+ // Exercise 2
+ const nums=tokens($('a2').value).map(x=>x.replace(/[^0-9]/g,'')).filter(Boolean);
+ const expected=['3','9','1','4'];
+ const p2=expected.reduce((n,v,i)=>n+(nums[i]===v?1:0),0);
+ total+=p2;
+ html+=item('2. Atención',p2,4,'Respuestas: A = 3, B = 9, C = 1, D = 4.');
+ // Exercise 3
+ const seq=tokens($('a3').value).join(' ').match(/\d+/g)||[];
+ const p3=(seq[0]==='42'?3:0)+(seq[1]==='56'?2:0);
+ total+=p3;
+ html+=item('3. Lógica',p3,5,'Respuestas: 42 y 56. Las diferencias son 4, 6, 8, 10, 12 y 14.');
+ // Exercise 4
+ const raw=$('a4').value.replace(/[^\d,.-]/g,'').replace(',','.');
+ const val=parseFloat(raw);
+ const p4=Number.isFinite(val)&&Math.abs(val-16200)<0.01?5:0;
+ total+=p4;
+ html+=item('4. Cálculo',p4,5,'Respuesta: $16.200. Primero $24.000 menos 25% = $18.000; luego $18.000 menos 10% = $16.200.');
+ // Exercise 5: count distinct plausible entries beginning with c; max 5 points.
+ const animals=[...new Set(tokens($('a5').value).map(w=>w.replace(/[^a-zñ]/g,'')))].filter(w=>w.startsWith('c')&&w.length>2);
+ const p5=Math.min(5,animals.length);
+ total+=p5;
+ html+=item('5. Fluidez verbal',p5,5,`Se cuentan hasta 5 animales distintos que comiencen con C. Ejemplos posibles: caballo, conejo, cocodrilo, camello, cebra, ciervo, cabra, carpincho.`);
+ // Exercise 6
+ const answer=normalize($('a6').value);
+ const q1=/(jueves)/.test(answer);
+ const q2=/(amor|ramo|roma|mora)/.test(answer);
+ const q3=/(no)/.test(answer);
+ const p6=(q1?2:0)+(q2?1:0)+(q3?2:0);
+ total+=p6;
+ html+=item('6. Flexibilidad mental',p6,5,'Respuestas: 1) jueves (17 días después equivale a 3 días después del lunes); 2) AMOR, RAMO, ROMA o MORA; 3) No: la información no permite asegurar que haya tulipanes amarillos.');
+ $('scoreText').textContent=total+' / 30';
+ $('percentText').textContent='Porcentaje: '+Math.round(total/30*100)+'%.';
+ $('messageText').textContent=total>=25?'¡Muy buen trabajo! Mantené la práctica.':total>=18?'Buen esfuerzo. Revisá las explicaciones y seguí practicando.':'Lo importante es ejercitarse. Revisá las soluciones y volvé a intentarlo otro día.';
+ $('details').innerHTML=html;
+ $('result').style.display='block';
+ $('result').scrollIntoView({behavior:'smooth',block:'start'});
+ save();
+}
+function item(title,score,max,explanation){
+ return `<div class="result-item"><strong>${title}: ${score}/${max} puntos</strong><p>${explanation}</p></div>`;
+}
+$('checkBtn').addEventListener('click',evaluate);
+$('resetBtn').addEventListener('click',()=>{
+ if(!confirm('¿Querés borrar todas las respuestas guardadas de este Día 5?'))return;
+ fields.forEach(id=>$(id).value='');
+ try{localStorage.removeItem(storageKey);}catch(e){}
+ $('result').style.display='none';
+ words.hidden=false;$('hideMemory').hidden=false;$('showMemory').hidden=true;
+ $('memoryTimer').textContent='Cuando estés listo, comenzá a memorizar.';
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+load();
+})();
+</script>
+</body>
+</html>
