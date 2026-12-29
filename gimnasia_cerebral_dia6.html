@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gimnasia cerebral - Día 6</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#202a3b;--muted:#66738a;--blue:#315aa5;--pale:#edf2ff;--line:#dce3ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:linear-gradient(120deg,#203b75,#527bc4);color:white;padding:26px 16px}.head,main{max-width:880px;margin:auto}
+h1{font-size:clamp(27px,5vw,38px);margin:0}header p{margin:4px 0;color:#e7edff}main{padding:20px 14px 40px}
+.panel,.exercise,.results{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 3px 12px #243d6810}
+h2{font-size:20px;margin:0 0 7px}.muted,.small{font-size:14px;color:var(--muted)}.note{background:var(--pale);padding:11px 13px;border-radius:9px;margin:10px 0}
+.warning{background:#fff6e8;padding:11px 13px;border-radius:9px;margin:10px 0;color:#63430e}
+label{display:block;font-weight:600;margin:12px 0 5px}input[type=text],textarea{width:100%;padding:11px;border:1px solid #bdc9dc;border-radius:8px;font:inherit}textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:9px;padding:11px 15px;font-size:15px;font-weight:bold;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#e9eef7;color:#263653}
+.actions{display:flex;gap:10px;margin:17px 0}.actions button{flex:1}.memory{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.memory span{padding:6px 10px;background:#f0f3fa;border:1px solid var(--line);border-radius:8px;font-weight:bold}
+.checkrow{display:flex;gap:9px;align-items:flex-start;margin:9px 0;font-weight:normal}.checkrow input{margin-top:5px}.results{display:none}.score{font-size:31px;font-weight:800;color:var(--blue)}.result-item{border-top:1px solid var(--line);padding:11px 0}[hidden]{display:none!important}
+@media(max-width:600px){.panel,.exercise,.results{padding:15px}.actions{flex-direction:column}.actions button{width:100%}}
+</style></head><body>
+<header><div class="head"><h1>Gimnasia cerebral · Día 6</h1><p>Memoria, atención, lógica, cálculo, vocabulario y resolución de situaciones.</p></div></header>
+<main>
+<section class="panel"><h2>Cómo trabajar</h2><p>Duración estimada: 15–20 minutos. Contestá sin ayuda y antes de mirar las soluciones. Las respuestas se guardan automáticamente en este navegador.</p>
+<div class="note"><b>Cómo se evalúa:</b> los ejercicios verificables se corrigen automáticamente. En la situación abierta se utiliza una rúbrica transparente de autoevaluación: el navegador no puede juzgar con fiabilidad el razonamiento escrito sin un servicio de IA.</div>
+<p class="muted">Puntuación máxima: 30 puntos. Es una práctica, no una evaluación clínica.</p></section>
+
+<section class="exercise"><h2>1. Memoria · Lista de palabras</h2><p class="muted">Máximo: 6 puntos</p>
+<div class="note"><p>Memorizá estas palabras. Después ocultalas y escribí las que recuerdes, en cualquier orden.</p>
+<div class="memory" id="memoryList"><span>PUENTE</span><span>NARANJA</span><span>RELOJ</span><span>BOSQUE</span><span>BOTELLA</span><span>TEATRO</span><span>MONTAÑA</span><span>MONEDA</span></div>
+<button class="secondary" id="hideMemory" type="button">Ocultar palabras</button><button class="secondary" id="showMemory" type="button" hidden>Mostrar palabras</button><p class="small" id="memoryStatus">Cuando estés listo, ocultá la lista.</p></div>
+<label for="a1">Palabras recordadas (separadas por comas):</label><textarea id="a1" placeholder="Escribí aquí las palabras que recordás..."></textarea></section>
+
+<section class="exercise"><h2>2. Atención · Conteo selectivo</h2><p class="muted">Máximo: 4 puntos</p><div class="note"><p>Contá cuántas veces aparece el número <b>6</b>. No cuentes los números 8.</p><p style="font-size:19px;letter-spacing:2px;font-weight:bold">6 – 8 – 3 – 6 – 1 – 8 – 6 – 4 – 8 – 6 – 2 – 6 – 9 – 8 – 6 – 5 – 6 – 8 – 7 – 6</p></div>
+<label for="a2">¿Cuántos números 6 encontraste?</label><input id="a2" type="text" inputmode="numeric" placeholder="Escribí la cantidad"></section>
+
+<section class="exercise"><h2>3. Lógica · Descubrir el patrón</h2><p class="muted">Máximo: 4 puntos</p><div class="note"><p>Completá los dos números siguientes:</p><p style="font-size:21px;font-weight:bold">3 – 5 – 9 – 17 – 33 – ? – ?</p><p class="muted">Pensá cómo cambia la diferencia entre los términos.</p></div>
+<label for="a3">Los dos números siguientes:</label><input id="a3" type="text" placeholder="Separalos con una coma"></section>
+
+<section class="exercise"><h2>4. Cálculo mental · Precio y vuelto</h2><p class="muted">Máximo: 4 puntos</p><div class="note"><p>Un artículo cuesta $18.000. Tiene un descuento del 20%. Si pagás con $20.000, ¿cuánto dinero te devuelven?</p></div>
+<label for="a4">¿Cuánto es el vuelto? (solo el número)</label><input id="a4" type="text" inputmode="numeric" placeholder="Escribí el importe"></section>
+
+<section class="exercise"><h2>5. Fluidez verbal · Frutas y verduras</h2><p class="muted">Máximo: 6 puntos</p><div class="note"><p>En dos minutos, escribí frutas o verduras que comiencen con <b>P</b>. No repitas palabras.</p>
+<p class="muted">La corrección automática utiliza una lista de referencia explícita. Una palabra válida que no esté incluida podría no ser reconocida; el puntaje es orientativo.</p></div>
+<label for="a5">Tu lista (separá las palabras con comas):</label><textarea id="a5" placeholder="Escribí frutas o verduras..."></textarea></section>
+
+<section class="exercise"><h2>6. Resolución de situaciones · Tomar una decisión</h2><p class="muted">Máximo: 6 puntos · Autoevaluación mediante rúbrica</p>
+<div class="note"><p><b>Situación:</b> Tenés una cita importante a las 10:00. A las 9:20 descubrís que el tren está interrumpido. En colectivo tardarías unos 50 minutos; en taxi, unos 25 minutos, pero cuesta bastante más. También podés avisar que llegarás tarde y pedir que te esperen.</p>
+<p>Escribí qué harías y por qué. No hay una única decisión correcta: importa cómo analizás las alternativas y sus consecuencias.</p></div>
+<label for="a6">Tu decisión y explicación:</label><textarea id="a6" placeholder="Explicá qué opción elegirías, qué factores considerarías y por qué..."></textarea>
+<div class="warning"><b>Autoevaluación honesta:</b> después de escribir, marcá solo los criterios que realmente aparecen en tu respuesta. Cada uno vale 1 punto. El navegador suma tus selecciones, pero no verifica el contenido del texto.</div>
+<label class="checkrow"><input type="checkbox" id="r1"> Identifiqué el objetivo o la prioridad.</label>
+<label class="checkrow"><input type="checkbox" id="r2"> Consideré al menos dos alternativas.</label>
+<label class="checkrow"><input type="checkbox" id="r3"> Tuve en cuenta el tiempo y el horario.</label>
+<label class="checkrow"><input type="checkbox" id="r4"> Consideré el costo u otra consecuencia práctica.</label>
+<label class="checkrow"><input type="checkbox" id="r5"> Expliqué por qué elegiría una alternativa.</label>
+<label class="checkrow"><input type="checkbox" id="r6"> Incluí un plan alternativo o avisaría a la otra persona.</label></section>
+
+<div class="actions"><button class="primary" id="check" type="button">Chequear resultados</button><button class="secondary" id="reset" type="button">Borrar mis respuestas</button></div>
+<section class="results" id="results" aria-live="polite"><h2>Tu resultado · Día 6</h2><div class="score" id="score">0 / 30</div><p id="percent"></p><p id="message"></p><div id="breakdown"></div></section>
+<p class="small" style="text-align:center">Día 6 · Las respuestas se guardan en este navegador y no se envían a ningún servidor.</p>
+</main>
+<script>
+(()=> {
+const ids=['a1','a2','a3','a4','a5','a6','r1','r2','r3','r4','r5','r6'], key='gimnasia_cerebral_dia6', $=id=>document.getElementById(id);
+function save(){let d={};ids.forEach(id=>d[id]=$(id).type==='checkbox'?$(id).checked:$(id).value);try{localStorage.setItem(key,JSON.stringify(d))}catch(e){}}
+function load(){try{let d=JSON.parse(localStorage.getItem(key)||'{}');ids.forEach(id=>{if(d[id]!==undefined){if($(id).type==='checkbox')$(id).checked=!!d[id];else if(typeof d[id]==='string')$(id).value=d[id]}})}catch(e){}}
+ids.forEach(id=>$(id).addEventListener('input',save));
+$('hideMemory').onclick=()=>{$('memoryList').hidden=true;$('hideMemory').hidden=true;$('showMemory').hidden=false;$('memoryStatus').textContent='Lista oculta. Escribí lo que recuerdes.'};
+$('showMemory').onclick=()=>{$('memoryList').hidden=false;$('hideMemory').hidden=false;$('showMemory').hidden=true;$('memoryStatus').textContent='Volvé a ocultarla cuando termines.'};
+const norm=s=>s.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const parts=s=>s.split(/[,;\n]+/).map(norm).filter(Boolean);
+function add(name,n,max,explain,tag=''){return `<div class="result-item"><b>${name}: ${n}/${max}</b> ${tag?`<span class="small">(${tag})</span>`:''}<p>${explain}</p></div>`}
+function evaluate(){
+let total=0,out='';
+let target=['puente','naranja','reloj','bosque','botella','teatro','montana','moneda'], recalled=[...new Set(parts($('a1').value))].filter(x=>target.includes(x)),p=Math.min(6,recalled.length);total+=p;
+out+=add('1. Memoria',p,6,`Recordaste ${recalled.length} palabras válidas. Lista: PUENTE, NARANJA, RELOJ, BOSQUE, BOTELLA, TEATRO, MONTAÑA y MONEDA.`);
+p=Number($('a2').value.trim())===8?4:0;total+=p;out+=add('2. Atención',p,4,'Respuesta: 8. Contá únicamente los números 6.');
+let seq=$('a3').value.match(/\d+/g)||[];p=(seq[0]==='65'?2:0)+(seq[1]==='129'?2:0);total+=p;out+=add('3. Lógica',p,4,'Respuestas: 65 y 129. Las diferencias se duplican: +2, +4, +8, +16, +32 y +64.');
+let raw=$('a4').value.replace(/\s/g,'').replace(/\$/g,'').replace(/\./g,'').replace(',','.').replace(/[^\d.-]/g,''),v=parseFloat(raw);p=Number.isFinite(v)&&Math.abs(v-5600)<.01?4:0;total+=p;out+=add('4. Cálculo',p,4,'El precio rebajado es $14.400. El vuelto de $20.000 es $5.600.');
+let allowed=new Set(['pera','pepino','papa','patata','papaya','palta','pimiento','pimenton','pomelo','platano','pina','poroto','puerro','perejil','papin']), words=[...new Set(parts($('a5').value).map(w=>w.replace(/^[^a-zñ]+|[^a-zñ]+$/g,'')))], valid=words.filter(w=>allowed.has(w));p=Math.min(6,valid.length);total+=p;
+out+=add('5. Fluidez verbal',p,6,`Se reconocieron ${valid.length} palabras distintas de la lista de referencia: pera, pepino, papa, patata, papaya, palta, pimiento, pomelo, plátano, piña, poroto, puerro y perejil. Otras palabras válidas podrían no estar incluidas; el puntaje automático es orientativo.`);
+p=['r1','r2','r3','r4','r5','r6'].reduce((n,id)=>n+($(id).checked?1:0),0);total+=p;
+out+=add('6. Resolución de situaciones',p,6,'Puntaje de autoevaluación: cada casilla marcada representa un criterio que considerás presente en tu explicación. El navegador no interpreta el texto ni confirma la calidad del razonamiento.','autoevaluado');
+$('score').textContent=total+' / 30';$('percent').textContent='Porcentaje orientativo: '+Math.round(total/30*100)+'%.';
+$('message').textContent=total>=25?'¡Muy buen trabajo! Seguí practicando.':total>=18?'Buen esfuerzo. Revisá las explicaciones y seguí practicando.':'La práctica es lo importante. Revisá las soluciones y volvé a intentarlo.';
+$('breakdown').innerHTML=out;$('results').style.display='block';$('results').scrollIntoView({behavior:'smooth',block:'start'});save();
+}
+$('check').onclick=evaluate;
+$('reset').onclick=()=>{if(!confirm('¿Querés borrar todas las respuestas guardadas del Día 6?'))return;ids.forEach(id=>{if($(id).type==='checkbox')$(id).checked=false;else $(id).value=''});try{localStorage.removeItem(key)}catch(e){}$('results').style.display='none';$('memoryList').hidden=false;$('hideMemory').hidden=false;$('showMemory').hidden=true;$('memoryStatus').textContent='Cuando estés listo, ocultá la lista.';window.scrollTo({top:0,behavior:'smooth'})};
+load();
+})();
+</script></body></html>
